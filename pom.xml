@@ -52,7 +52,7 @@
         <lombok.version>1.18.46</lombok.version>
         <mock.web.server.version>5.5.1</mock.web.server.version>
         <wiremock.version>3.9.1</wiremock.version>
-        <spring-cloud.version>2025.1.0</spring-cloud.version>
+        <spring-cloud.version>2025.1.3</spring-cloud.version>
         <springboot.version>4.0.8</springboot.version>
         <springdoc-openapi-starter-webmvc-ui.version>2.8.11</springdoc-openapi-starter-webmvc-ui.version>
         <springdoc-openapi-starter-webflux-ui.version>2.8.11</springdoc-openapi-starter-webflux-ui.version>
