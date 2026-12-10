@@ -52,10 +52,10 @@
         <lombok.version>1.18.46</lombok.version>
         <mock.web.server.version>5.5.1</mock.web.server.version>
         <wiremock.version>3.9.1</wiremock.version>
-        <spring-cloud.version>2025.1.3</spring-cloud.version>
-        <springboot.version>4.0.8</springboot.version>
-        <springdoc-openapi-starter-webmvc-ui.version>2.8.11</springdoc-openapi-starter-webmvc-ui.version>
-        <springdoc-openapi-starter-webflux-ui.version>2.8.11</springdoc-openapi-starter-webflux-ui.version>
+        <spring-cloud.version>2025.1.5</spring-cloud.version> <!-- springboot compatibility matrix https://spring.io/projects/generations -->
+        <springboot.version>4.0.10</springboot.version>
+        <springdoc-openapi-starter-webmvc-ui.version>3.0.3</springdoc-openapi-starter-webmvc-ui.version> <!-- springboot compatibility matrix https://springdoc.org/index.html#what-is-the-compatibility-matrix-of-springdoc-openapi-with-spring-boot -->
+        <springdoc-openapi-starter-webflux-ui.version>3.0.3</springdoc-openapi-starter-webflux-ui.version> <!-- springboot compatibility matrix https://springdoc.org/index.html#what-is-the-compatibility-matrix-of-springdoc-openapi-with-spring-boot -->
         <websocket-tyrus.version>2.2.2</websocket-tyrus.version>
 
         <powsybl-dependencies.version>2026.1.0</powsybl-dependencies.version>
