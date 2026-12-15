@@ -52,16 +52,17 @@
         <lombok.version>1.18.46</lombok.version>
         <mock.web.server.version>5.5.1</mock.web.server.version>
         <wiremock.version>3.9.1</wiremock.version>
-        <spring-cloud.version>2025.0.0</spring-cloud.version>
-        <springboot.version>3.5.11</springboot.version>
-        <springdoc-openapi-starter-webmvc-ui.version>2.8.11</springdoc-openapi-starter-webmvc-ui.version>
-        <springdoc-openapi-starter-webflux-ui.version>2.8.11</springdoc-openapi-starter-webflux-ui.version>
+        <jetty-ee10.version>12.1.15</jetty-ee10.version>
+        <spring-cloud.version>2025.1.5</spring-cloud.version> <!-- springboot compatibility matrix https://spring.io/projects/generations -->
+        <springboot.version>4.0.10</springboot.version>
+        <springdoc-openapi-starter-webmvc-ui.version>3.0.3</springdoc-openapi-starter-webmvc-ui.version> <!-- springboot compatibility matrix https://springdoc.org/index.html#what-is-the-compatibility-matrix-of-springdoc-openapi-with-spring-boot -->
+        <springdoc-openapi-starter-webflux-ui.version>3.0.3</springdoc-openapi-starter-webflux-ui.version> <!-- springboot compatibility matrix https://springdoc.org/index.html#what-is-the-compatibility-matrix-of-springdoc-openapi-with-spring-boot -->
         <websocket-tyrus.version>2.2.2</websocket-tyrus.version>
 
         <powsybl-dependencies.version>2026.1.0</powsybl-dependencies.version>
-        <powsybl-case-datasource-client.version>1.22.0</powsybl-case-datasource-client.version>
-        <powsybl-network-store-client.version>1.49.0</powsybl-network-store-client.version>
-        <powsybl-ws-commons.version>1.41.0</powsybl-ws-commons.version>
+        <powsybl-case-datasource-client.version>1.23.0</powsybl-case-datasource-client.version>
+        <powsybl-network-store-client.version>1.54.0-SNAPSHOT</powsybl-network-store-client.version>
+        <powsybl-ws-commons.version>1.43.0-SNAPSHOT</powsybl-ws-commons.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -105,6 +106,21 @@
                 <version>${wiremock.version}</version>
             </dependency>
             <dependency>
+              <!-- manually needed because springboot 4 only manages jetty-ee11 artifacts now, but wiremock 3.x needs jetty-ee10 artifacts
+                   (for example springboot 4.0.10 manages jetty-core + ee11 at version 12.1.15; ee10 needs to be set at 12.1.15 (or close enough) as well
+                   for example with 12.0.8 (coming from wiremock 3.9.1), we get errors in actions-server:
+                     [ERROR]   ContingencyListControllerTest.setUp:181 » NoSuchMethod 'org.eclipse.jetty.util.component.Environment org.eclipse.jetty.util.component.Environment.ensure(java.lang.String)'
+                     [ERROR]   ContingencyListControllerTest.setUp:181 » NoClassDefFound Could not initialize class org.eclipse.jetty.ee10.servlet.ServletContextHandler
+                   wiremock 4.x will use jetty-ee11 artifacts but is still in beta as of Decembre 2026, this shouldn't be needed when upgrading to wiremock 4.x
+                   Another reason for not needing this is if we switch to org.wiremock.integrations:wiremock-spring-boot (which does this for us on its own)
+               -->
+              <groupId>org.eclipse.jetty.ee10</groupId>
+              <artifactId>jetty-ee10-bom</artifactId>
+              <version>${jetty-ee10.version}</version>
+              <type>pom</type>
+              <scope>import</scope>
+            </dependency>
+            <dependency>
                 <groupId>com.powsybl</groupId>
                 <artifactId>powsybl-case-datasource-client</artifactId>
                 <version>${powsybl-case-datasource-client.version}</version>
@@ -135,6 +151,12 @@
                 <groupId>com.powsybl</groupId>
                 <artifactId>powsybl-ws-commons</artifactId>
                 <version>${powsybl-ws-commons.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.powsybl</groupId>
+                <artifactId>powsybl-ws-commons</artifactId>
+                <version>${powsybl-ws-commons.version}</version>
+                <type>test-jar</type>
             </dependency>
 
             <!-- powsybl-network-store multimodule (no bom) -->
